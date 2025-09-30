@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entregable3</title>
+</head>
+<body>
+    <script>
+        let continuar = true;
+        while(continuar){
+            let opcion = prompt("Ingrese la opcion que desea elegir: \n 1. Sumar\n 2. Restar\n 3. Multiplicar\n 4. Dividir\n 5. Salir");
+            
+            if(opcion == 5){
+                continuar = false;
+                alert("Gracias por usar la calculadora. ¡Hasta luego!");
+            } else {
+                let numero1 = parseFloat(prompt("Ingrese el primer numero:"));
+                let numero2 = parseFloat(prompt("Ingrese el segundo numero:"));
+                
+                function resultadoOpercion(numero1,numero2,opcion){
+                    if(opcion == 1){
+                        return numero1 + numero2;
+                    } else if(opcion == 2){
+                        return numero1 - numero2;
+                    } else if(opcion == 3){
+                        return numero1 * numero2;
+                    } else if(opcion == 4){
+                        if(numero2 !== 0){
+                            return numero1 / numero2;
+                        } else {
+                            return "Error: No se puede dividir por cero.";
+                        }
+                    } else {
+                        return "Opcion no valida.";
+                    }
+                }
+                let resultado = resultadoOpercion(numero1,numero2,opcion);
+                alert("El resultado es: " + resultado);
+            }
+        }
+    </script>
+</body>
+</html>
